@@ -1,12 +1,4 @@
----
-layout: "kubeadm"
-page_title: "Provider: kubeadm"
-sidebar_current: "docs-kubeadm-index"
-description: |-
-  The kubeadm provider is used for interacting with kubeadm for creating Kubernetes clusters.
----
-
-# kubeadm Provider
+# kubeadm provider and provisioner
 
 The kubeadm provider is used for interacting with kubeadm for creating Kubernetes clusters.
 
@@ -45,3 +37,13 @@ resource "libvirt_domain" "minion" {
   }
 }
 ```
+
+## Contents
+
+* [Installation](Installation) instructions.
+* The [`data "kubeadm"`](Data_kubeadm) configuration block.
+* The [`provisioner "kubeadm"`](Provisioner_kubeadm) block.
+* [Additional stuff](Additional_tasks) ncessary for having a fully
+functional Kubernetes cluster, like installing CNI, the dashboard, 
+etc...
+* [Roadmap, TODO and vision](Roadmap).

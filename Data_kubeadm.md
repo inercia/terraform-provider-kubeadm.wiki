@@ -1,12 +1,4 @@
----
-layout: "kubeadm"
-page_title: "kubeadm: kubeadm"
-sidebar_current: "docs-kubeadm-resource-kubeadm"
-description: |-
-  The resource provides the global configuration for the cluster.
----
-
-# kubeadm
+# kubeadm data
 
 The resource provides the global configuration for the cluster.
 
@@ -62,6 +54,16 @@ The following arguments are supported:
 * `pods` - (Optional) subnet used by pods.
 * `dns_domain` - (Optional) DNS domain used by k8s services. Defaults to `cluster.local`.
 
+Example:
+```hcl
+data "kubeadm" "main" {
+  network {
+    dns_domain = "mycluster.com"
+    services   = "10.25.0.0/16"
+  }
+}
+```
+
 ### `images`
 
 #### Arguments
@@ -74,7 +76,15 @@ The following arguments are supported:
 
 #### Arguments
 
-* `endpoints` - (Optional) list of etcd servers URLs including `host:port`
+* `endpoints` - (Optional) list of etcd servers URLs including `host:port`.
+
+Example:
+```hcl
+data "kubeadm" "main" {
+  etcd {
+    endpoints = ["server1.com:2379", "server2.com:2379"]
+  }
+```
 
 ### `runtime`
 
@@ -86,4 +96,17 @@ The following arguments are supported:
   * `controller_manager` - (Optional) extra arguments for the controller manager.
   * `scheduler` - (Optional) extra arguments for the scheduler.
   * `kubelet` - (Optional) extra arguments for the kubelet.
+
+Example:
+```hcl
+data "kubeadm" "main" {
+  runtime {
+    engine = "crio"
+    extra_args {
+      api_server = {
+        "feature-gates" = "DynamicKubeletConfig=true"
+      }
+    }
+  }
+```
 
